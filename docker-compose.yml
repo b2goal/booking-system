@@ -1,0 +1,51 @@
+# Define the Docker Compose file format version.
+version: '3.8'
+
+# Define the services (containers) that make up the application.
+services:
+  # The database service, using the official MySQL 8 image.
+  mysql-db:
+    image: mysql:8.0
+    container_name: jitsu_mysql_db
+    # Always restart the container if it stops.
+    restart: always
+    # Environment variables used to initialize the MySQL container.
+    # These will create a new database, user, and set passwords.
+    environment:
+      MYSQL_ROOT_PASSWORD: your_strong_root_password
+      MYSQL_DATABASE: jitsu_booking_db
+      MYSQL_USER: jitsu_user
+      MYSQL_PASSWORD: your_strong_user_password
+    # Map port 3306 on the host machine to port 3306 in the container.
+    # This allows the Java app running on the host to connect to the database.
+    ports:
+      - "3306:3306"
+    # Mount a named volume to persist database data.
+    # The data will be stored in 'mysql_data' on the host, ensuring it's not
+    # lost when the container is removed or restarted.
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  # A web-based administration tool for the MySQL database.
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: jitsu_phpmyadmin
+    restart: always
+    # Map port 8081 on the host to port 80 in the container.
+    # You can access phpMyAdmin at http://localhost:8081.
+    ports:
+      - "8081:80"
+    # Environment variables to configure phpMyAdmin.
+    environment:
+      # Tells phpMyAdmin which database server to connect to.
+      # 'mysql-db' is the service name of our MySQL container.
+      PMA_HOST: mysql-db
+      PMA_PORT: 3306
+    # Ensures that the mysql-db service is started before this service.
+    depends_on:
+      - mysql-db
+
+# Top-level declaration for the named volume used by the mysql-db service.
+# This tells Docker to manage the volume's lifecycle.
+volumes:
+  mysql_data:
