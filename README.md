@@ -1,4 +1,4 @@
-# Jitsu Booking System
+# Booking System
 
 This is a backend system for a booking application, built with Java.
 
