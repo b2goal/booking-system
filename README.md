@@ -16,7 +16,7 @@ Follow these steps to get the application up and running on your local machine.
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/b2goal/booking-system.git
 cd jitsu-booking-system
 ```
 
